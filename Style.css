@@ -1,0 +1,187 @@
+:root {
+  --arka-plan: #0d0b14;
+  --kart-rengi: #171326;
+  --kenarlik: #2a2342;
+  --yazi-ana: #f8fafc;
+  --yazi-ikincil: #a1a1b5;
+  --vurgu: #8b5cf6;
+  --vurgu-koyu: #7c3aed;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--arka-plan);
+  color: var(--yazi-ana);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.kapsayici {
+  width: 90%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.ust-menu {
+  background-color: var(--arka-plan);
+  padding: 20px 0;
+}
+
+.menu-icerik {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* LOGO GÖRSELİ BOYUTU */
+.logo-resim {
+  height: 30px;
+  width: auto;
+  display: block;
+}
+
+.menu-baglantilar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--yazi-ikincil);
+}
+
+.menu-baglantilar a:hover,
+.menu-baglantilar a.aktif {
+  color: var(--yazi-ana);
+}
+
+.menu-buton {
+  background-color: var(--kart-rengi);
+  border: 1px solid var(--kenarlik);
+  padding: 7px 14px;
+  border-radius: 6px;
+  color: var(--yazi-ana) !important;
+}
+
+.giris-bolumu {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 50px 0;
+}
+
+.giris-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.ust-etiket {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  color: var(--vurgu);
+  margin-bottom: 14px;
+}
+
+.giris-metin h1 {
+  font-size: 46px;
+  line-height: 1.15;
+  margin-bottom: 18px;
+}
+
+.aciklama {
+  color: var(--yazi-ikincil);
+  font-size: 14px;
+  max-width: 460px;
+}
+
+.buton-grubu {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.buton {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.birincil-buton {
+  background-color: var(--vurgu);
+  color: #ffffff;
+}
+
+.birincil-buton:hover {
+  background-color: var(--vurgu-koyu);
+}
+
+.ikincil-buton {
+  background-color: var(--kart-rengi);
+  color: var(--yazi-ana);
+  border: 1px solid var(--kenarlik);
+}
+
+.giris-gorsel-kutu {
+  background-color: var(--kart-rengi);
+  border: 1px solid var(--kenarlik);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* ÇALIŞMA MASASI FOTOĞRAF KUTUSU */
+.gorsel-alan {
+  width: 100%;
+  height: 290px;
+  background-color: #211b36;
+}
+
+.gorsel-alan img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gorsel-alt-not {
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--yazi-ikincil);
+}
+
+@media (max-width: 900px) {
+  .giris-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .giris-metin h1 {
+    font-size: 34px;
+  }
+}
