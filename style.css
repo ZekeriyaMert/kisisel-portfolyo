@@ -1,374 +1,374 @@
-:root { /* Tüm sitede kullanılacak tema renk değişkenleri */
-  --arka-plan: #0d0b14; /* Ana koyu arka plan rengi */
-  --kart-rengi: #171326; /* Kart ve kutu yüzey rengi */
-  --kenarlik: #2a2342; /* İnce kenarlık ve ayırıcı çizgi rengi */
-  --yazi-ana: #f8fafc; /* Ana metin rengi */
-  --yazi-ikincil: #a1a1b5; /* İkincil açıklama metni rengi */
-  --vurgu: #8b5cf6; /* Mor vurgu rengi */
-  --vurgu-koyu: #7c3aed; /* Buton üzerine gelince koyu mor renk */
+:root {
+  --arka-plan: #0d0b14;
+  --kart-rengi: #171326;
+  --kenarlik: #2a2342;
+  --yazi-ana: #f8fafc;
+  --yazi-ikincil: #a1a1b5;
+  --vurgu: #8b5cf6;
+  --vurgu-koyu: #7c3aed;
 }
 
-html { /* Sayfa kaydırma davranışı */
-  scroll-behavior: smooth; /* Menü linklerine tıklayınca yumuşak kaydırır */
+html {
+  scroll-behavior: smooth;
 }
 
-* { /* Tüm elementler için temel sıfırlama */
-  margin: 0; /* Dış boşluğu sıfırlar */
-  padding: 0; /* İç boşluğu sıfırlar */
-  box-sizing: border-box; /* Kenarlık ve dolguyu genişliğe dahil eder */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-body { /* Sayfa genel tipografi ve zemin ayarları */
-  font-family: Arial, Helvetica, sans-serif; /* Yazı tipi ailesi */
-  background-color: var(--arka-plan); /* Koyu arka plan */
-  color: var(--yazi-ana); /* Açık yazı rengi */
-  line-height: 1.6; /* Satır yüksekliği */
-  min-height: 100vh; /* En az ekran yüksekliği */
-  display: flex; /* Dikey esnek yerleşim */
-  flex-direction: column; /* Elemanları alt alta sıralar */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--arka-plan);
+  color: var(--yazi-ana);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-a { /* Tüm bağlantılar */
-  text-decoration: none; /* Alt çizgiyi kaldırır */
-  color: inherit; /* Üst elementin rengini alır */
+a {
+  text-decoration: none;
+  color: inherit;
 }
 
-.kapsayici { /* İçeriği ortalayan ana kutu */
-  width: 90%; /* Küçük ekranlarda yanlardan pay bırakır */
-  max-width: 1120px; /* Maksimum genişlik */
-  margin: 0 auto; /* Yatayda ortalar */
+.kapsayici {
+  width: 90%;
+  max-width: 1120px;
+  margin: 0 auto;
 }
 
-.ust-menu { /* Üst menü çubuğu */
-  background-color: var(--arka-plan); /* Arka plan rengi */
-  padding: 20px 0; /* Üst ve alt iç boşluk */
-  position: sticky; /* Sayfa kaydırılırken üstte kalır */
-  top: 0; /* Ekranın en üstüne sabitlenir */
-  z-index: 100; /* Diğer içeriklerin üstünde görünmesini sağlar */
-  border-bottom: 1px solid var(--kenarlik); /* Alt ince çizgi */
+.ust-menu {
+  background-color: var(--arka-plan);
+  padding: 20px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--kenarlik);
 }
 
-.menu-icerik { /* Menü içi hizalama */
-  display: flex; /* Yatay sıralama */
-  justify-content: space-between; /* Logoyu sola, menüyü sağa yaslar */
-  align-items: center; /* Dikeyde ortalar */
-  gap: 20px; /* Elemanlar arası boşluk */
-  flex-wrap: wrap; /* Dar ekranlarda alt satıra geçişe izin verir */
+.menu-icerik {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
-.logo { /* Logo bağlantısı */
-  display: inline-flex; /* İçerik genişliğinde esnek kutu */
-  align-items: center; /* Dikey ortalama */
+.logo {
+  display: inline-flex;
+  align-items: center;
 }
 
-.logo-resim { /* Üst menüdeki logo boyutu */
-  height: 36px; /* Logo yüksekliği */
-  width: auto; /* En-boy oranını korur */
-  display: block; /* Alt boşluğu önler */
+.logo-resim {
+  height: 36px;
+  width: auto;
+  display: block;
 }
 
-.menu-baglantilar { /* Menü link grubu */
-  display: flex; /* Yatay sıralama */
-  align-items: center; /* Dikey ortalama */
-  gap: 22px; /* Linkler arası boşluk */
-  flex-wrap: wrap; /* Sığmazsa alt satıra taşar */
-  font-size: 13px; /* Menü yazı boyutu */
-  color: var(--yazi-ikincil); /* İkincil metin rengi */
+.menu-baglantilar {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--yazi-ikincil);
 }
 
-.menu-baglantilar a:hover, /* Menü linki üzerine gelindiğinde */
-.menu-baglantilar a.aktif { /* Aktif menü linkinde */
-  color: var(--yazi-ana); /* Parlak metin rengi */
+.menu-baglantilar a:hover,
+.menu-baglantilar a.aktif {
+  color: var(--yazi-ana);
 }
 
-.menu-buton { /* Menüdeki İletişim butonu */
-  background-color: var(--kart-rengi); /* Kart rengi zemin */
-  border: 1px solid var(--kenarlik); /* İnce kenarlık */
-  padding: 7px 14px; /* İç boşluk */
-  border-radius: 6px; /* Yuvarlatılmış köşe */
-  color: var(--yazi-ana) !important; /* Metin rengi */
+.menu-buton {
+  background-color: var(--kart-rengi);
+  border: 1px solid var(--kenarlik);
+  padding: 7px 14px;
+  border-radius: 6px;
+  color: var(--yazi-ana) !important;
 }
 
-.giris-bolumu { /* Ana giriş bölümü */
-  display: flex; /* Dikey ortalama için flex */
-  align-items: center; /* Dikeyde ortalar */
-  padding: 64px 0; /* Üst ve alt boşluk */
+.giris-bolumu {
+  display: flex;
+  align-items: center;
+  padding: 64px 0;
 }
 
-.giris-grid { /* Giriş bölümü iki sütunlu ızgarası */
-  display: grid; /* Grid düzeni */
-  grid-template-columns: 1.05fr 1fr; /* Sol metin ve sağ görsel oranı */
-  gap: 48px; /* Sütunlar arası boşluk */
-  align-items: center; /* Dikey ortalama */
+.giris-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 48px;
+  align-items: center;
 }
 
-.ust-etiket { /* Giriş üst etiketi */
-  font-size: 11px; /* Küçük yazı */
-  font-weight: bold; /* Kalın yazı */
-  letter-spacing: 1.5px; /* Harf aralığı */
-  color: var(--vurgu); /* Mor vurgu */
-  margin-bottom: 14px; /* Alt boşluk */
+.ust-etiket {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  color: var(--vurgu);
+  margin-bottom: 14px;
 }
 
-.giris-metin h1 { /* Ana başlık */
-  font-size: 46px; /* Büyük başlık boyutu */
-  line-height: 1.15; /* Satır yüksekliği */
-  margin-bottom: 18px; /* Alt boşluk */
+.giris-metin h1 {
+  font-size: 46px;
+  line-height: 1.15;
+  margin-bottom: 18px;
 }
 
-.aciklama { /* Giriş paragrafı */
-  color: var(--yazi-ikincil); /* İkincil renk */
-  font-size: 14px; /* Paragraf boyutu */
-  max-width: 480px; /* Okunabilir satır genişliği */
+.aciklama {
+  color: var(--yazi-ikincil);
+  font-size: 14px;
+  max-width: 480px;
 }
 
-.buton-grubu { /* Buton kapsayıcısı */
-  display: flex; /* Yatay dizilim */
-  gap: 12px; /* Buton arası boşluk */
-  margin-top: 24px; /* Üst boşluk */
-  flex-wrap: wrap; /* Dar ekranda alt satıra iner */
+.buton-grubu {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+  flex-wrap: wrap;
 }
 
-.buton { /* Ortak buton stili */
-  display: inline-block; /* Blok/satır içi buton */
-  padding: 10px 18px; /* İç boşluk */
-  border-radius: 6px; /* Köşe yuvarlama */
-  font-size: 13px; /* Yazı boyutu */
-  font-weight: bold; /* Kalın yazı */
-  cursor: pointer; /* İmleci el şekline getirir */
-  border: none; /* Varsayılan kenarlığı kaldırır */
+.buton {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
 }
 
-.birincil-buton { /* Ana mor buton */
-  background-color: var(--vurgu); /* Mor zemin */
-  color: #ffffff; /* Beyaz yazı */
+.birincil-buton {
+  background-color: var(--vurgu);
+  color: #ffffff;
 }
 
-.birincil-buton:hover { /* Ana buton üzerine gelince */
-  background-color: var(--vurgu-koyu); /* Daha koyu mor */
+.birincil-buton:hover {
+  background-color: var(--vurgu-koyu);
 }
 
-.ikincil-buton { /* İkincil buton */
-  background-color: var(--kart-rengi); /* Kart zemini */
-  color: var(--yazi-ana); /* Açık yazı */
-  border: 1px solid var(--kenarlik); /* İnce kenarlık */
+.ikincil-buton {
+  background-color: var(--kart-rengi);
+  color: var(--yazi-ana);
+  border: 1px solid var(--kenarlik);
 }
 
-.giris-gorsel-kutu { /* Sağ görsel kartı */
-  background-color: var(--kart-rengi); /* Kart arka planı */
-  border: 1px solid var(--kenarlik); /* Kart kenarlığı */
-  border-radius: 10px; /* Köşe yuvarlama */
-  overflow: hidden; /* Taşan kısımları gizler */
+.giris-gorsel-kutu {
+  background-color: var(--kart-rengi);
+  border: 1px solid var(--kenarlik);
+  border-radius: 10px;
+  overflow: hidden;
 }
 
-.gorsel-alan { /* Çalışma masası görsel kutusu */
-  width: 100%; /* Tam genişlik */
-  height: 290px; /* Sabit yükseklik */
-  background-color: #211b36; /* Görsel yüklenene kadar zemin */
+.gorsel-alan {
+  width: 100%;
+  height: 290px;
+  background-color: #211b36;
 }
 
-.gorsel-alan img { /* Çalışma masası fotoğrafı */
-  width: 100%; /* Kutu genişliği */
-  height: 100%; /* Kutu yüksekliği */
-  object-fit: cover; /* Oranı bozmadan kutuyu doldurur */
-  display: block; /* Alt boşluğu kaldırır */
+.gorsel-alan img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-.gorsel-alt-not { /* Görsel alt bilgi çubuğu */
-  padding: 14px 18px; /* İç boşluk */
-  display: flex; /* Yatay hizalama */
-  justify-content: space-between; /* İki uca yaslar */
-  align-items: center; /* Dikey ortalama */
-  font-size: 11px; /* Küçük yazı */
-  color: var(--yazi-ikincil); /* İkincil renk */
+.gorsel-alt-not {
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--yazi-ikincil);
 }
 
-.bolum { /* Standart bölüm dış boşluğu ve ayırıcı çizgisi */
-  padding: 70px 0; /* Üst ve alt 70px boşluk */
-  border-top: 1px solid var(--kenarlik); /* Üst ayırıcı çizgi */
+.bolum {
+  padding: 70px 0;
+  border-top: 1px solid var(--kenarlik);
 }
 
-.iki-sutun-grid { /* Hakkında ve Yetenekler iki sütun düzeni */
-  display: grid; /* Grid düzeni */
-  grid-template-columns: 1fr 1fr; /* İki eşit sütun */
-  gap: 56px; /* Sütunlar arası boşluk */
-  align-items: start; /* Üstten hizalama */
+.iki-sutun-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: start;
 }
 
-.bolum-etiket { /* Bölüm üst etiketleri */
-  font-size: 11px; /* Küçük etiket */
-  font-weight: bold; /* Kalın yazı */
-  letter-spacing: 1.5px; /* Harf aralığı */
-  color: var(--vurgu); /* Mor vurgu */
-  margin-bottom: 10px; /* Alt boşluk */
+.bolum-etiket {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  color: var(--vurgu);
+  margin-bottom: 10px;
 }
 
-.bolum h2 { /* Bölüm başlıkları */
-  font-size: 32px; /* Başlık boyutu */
-  line-height: 1.2; /* Satır yüksekliği */
-  margin-bottom: 16px; /* Alt boşluk */
+.bolum h2 {
+  font-size: 32px;
+  line-height: 1.2;
+  margin-bottom: 16px;
 }
 
-.bolum-metin { /* Bölüm açıklama paragrafları */
-  color: var(--yazi-ikincil); /* İkincil metin rengi */
-  font-size: 14px; /* Yazı boyutu */
-  margin-bottom: 14px; /* Alt boşluk */
+.bolum-metin {
+  color: var(--yazi-ikincil);
+  font-size: 14px;
+  margin-bottom: 14px;
 }
 
-.kart { /* Ortak kart kutusu */
-  background-color: var(--kart-rengi); /* Kart zemini */
-  border: 1px solid var(--kenarlik); /* Kart kenarlığı */
-  border-radius: 10px; /* Köşe yuvarlama */
-  padding: 20px; /* İç boşluk */
+.kart {
+  background-color: var(--kart-rengi);
+  border: 1px solid var(--kenarlik);
+  border-radius: 10px;
+  padding: 20px;
 }
 
-.egitim-karti { /* Eğitim kartı üst boşluğu */
-  margin-top: 24px; /* Üst metinle mesafe */
+.egitim-karti {
+  margin-top: 24px;
 }
 
-.kart h3 { /* Kart içi başlık */
-  font-size: 16px; /* Başlık boyutu */
-  margin: 10px 0 8px; /* Üst ve alt boşluk */
+.kart h3 {
+  font-size: 16px;
+  margin: 10px 0 8px;
 }
 
-.okul-adi { /* Okul adı */
-  font-size: 14px; /* Yazı boyutu */
-  font-weight: bold; /* Kalın yazı */
-  color: var(--yazi-ana); /* Ana metin rengi */
-  margin-bottom: 4px; /* Alt boşluk */
+.okul-adi {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--yazi-ana);
+  margin-bottom: 4px;
 }
 
-.bolum-detay { /* Sınıf ve alan detayı */
-  font-size: 12px; /* Küçük yazı */
-  color: var(--yazi-ikincil); /* İkincil renk */
+.bolum-detay {
+  font-size: 12px;
+  color: var(--yazi-ikincil);
 }
 
-.yetenek-liste { /* Yetenek çubukları listesi */
-  margin-top: 22px; /* Üst boşluk */
-  display: flex; /* Dikey esnek yapı */
-  flex-direction: column; /* Alt alta sıralama */
-  gap: 18px; /* Çubuklar arası boşluk */
+.yetenek-liste {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
-.yetenek-baslik { /* Teknoloji adı ve yüzde satırı */
-  display: flex; /* Yatay hizalama */
-  justify-content: space-between; /* Sola ve sağa yaslar */
-  font-size: 13px; /* Yazı boyutu */
-  font-weight: bold; /* Kalın yazı */
-  margin-bottom: 8px; /* Çubukla arası */
+.yetenek-baslik {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 8px;
 }
 
-.cubuk-arka { /* İlerleme çubuğu arka planı */
-  width: 100%; /* Tam genişlik */
-  height: 6px; /* İnce çubuk kalınlığı */
-  background-color: var(--kart-rengi); /* Koyu zemin */
-  border-radius: 999px; /* Tam yuvarlak uç */
-  overflow: hidden; /* Taşmayı gizler */
+.cubuk-arka {
+  width: 100%;
+  height: 6px;
+  background-color: var(--kart-rengi);
+  border-radius: 999px;
+  overflow: hidden;
 }
 
-.cubuk-doluluk { /* İlerleme çubuğu dolgu rengi */
-  height: 100%; /* Ray yüksekliği */
-  background-color: var(--vurgu); /* Mor dolgu */
-  border-radius: 999px; /* Yuvarlak uç */
+.cubuk-doluluk {
+  height: 100%;
+  background-color: var(--vurgu);
+  border-radius: 999px;
 }
 
-.kart-grid { /* Projeler ve Sertifikalar kart ızgarası */
-  margin-top: 24px; /* Üst boşluk */
-  display: grid; /* Grid düzeni */
-  grid-template-columns: repeat(3, 1fr); /* 3 eşit sütun */
-  gap: 20px; /* Kartlar arası boşluk */
+.kart-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
 }
 
-.etiket-rozet { /* Kart üstü teknoloji/kategori etiketi */
-  display: inline-block; /* Satır içi blok */
-  font-size: 11px; /* Küçük yazı */
-  font-weight: bold; /* Kalın yazı */
-  color: var(--vurgu); /* Mor vurgu */
-  background-color: rgba(139, 92, 246, 0.12); /* Hafif mor zemin */
-  padding: 4px 10px; /* İç boşluk */
-  border-radius: 999px; /* Hap şeklinde köşe */
+.etiket-rozet {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--vurgu);
+  background-color: rgba(139, 92, 246, 0.12);
+  padding: 4px 10px;
+  border-radius: 999px;
 }
 
-.iletisim-grid { /* İletişim bölümü iki sütun düzeni */
-  display: grid; /* Grid düzeni */
-  grid-template-columns: 1fr 1.1fr; /* Sol bilgi ve sağ form */
-  gap: 48px; /* Sütun arası boşluk */
-  align-items: start; /* Üstten hizalama */
+.iletisim-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 48px;
+  align-items: start;
 }
 
-.iletisim-liste { /* İletişim bilgi satırları */
-  margin-top: 18px; /* Üst boşluk */
-  display: flex; /* Dikey sıralama */
-  flex-direction: column; /* Alt alta */
-  gap: 10px; /* Satır boşluğu */
-  font-size: 14px; /* Yazı boyutu */
+.iletisim-liste {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
 }
 
-.baglanti-vurgu { /* Bağlantı mor vurgusu */
-  color: var(--vurgu); /* Mor renk */
+.baglanti-vurgu {
+  color: var(--vurgu);
 }
 
-.iletisim-formu { /* İletişim formu düzeni */
-  display: flex; /* Dikey esnek yapı */
-  flex-direction: column; /* Alanları alt alta dizer */
-  gap: 16px; /* Alanlar arası boşluk */
+.iletisim-formu {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.form-alan { /* Form etiket + girdi grubu */
-  display: flex; /* Dikey sıralama */
-  flex-direction: column; /* Alt alta */
-  gap: 6px; /* Etiket ve kutu arası */
+.form-alan {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
-.form-alan label { /* Form alanı etiketi */
-  font-size: 13px; /* Yazı boyutu */
-  font-weight: bold; /* Kalın yazı */
+.form-alan label {
+  font-size: 13px;
+  font-weight: bold;
 }
 
-.form-alan input, /* Metin ve e-posta kutuları */
-.form-alan textarea { /* Mesaj kutusu */
-  width: 100%; /* Tam genişlik */
-  padding: 10px 12px; /* İç boşluk */
-  border-radius: 6px; /* Köşe yuvarlama */
-  border: 1px solid var(--kenarlik); /* Kenarlık */
-  background-color: var(--arka-plan); /* Koyu zemin */
-  color: var(--yazi-ana); /* Açık yazı rengi */
-  font-family: inherit; /* Sayfa yazı tipini alır */
-  font-size: 13px; /* Yazı boyutu */
+.form-alan input,
+.form-alan textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--kenarlik);
+  background-color: var(--arka-plan);
+  color: var(--yazi-ana);
+  font-family: inherit;
+  font-size: 13px;
 }
 
-.form-alan input:focus, /* Odaklanılan girdi kutusu */
-.form-alan textarea:focus { /* Odaklanılan mesaj kutusu */
-  outline: none; /* Varsayılan çerçeveyi kaldırır */
-  border-color: var(--vurgu); /* Mor kenarlık vurgusu */
+.form-alan input:focus,
+.form-alan textarea:focus {
+  outline: none;
+  border-color: var(--vurgu);
 }
 
-.alt-bilgi { /* Sayfa en altı footer */
-  margin-top: auto; /* Footer'ı sayfanın altına iter */
-  padding: 24px 0; /* Üst ve alt boşluk */
-  border-top: 1px solid var(--kenarlik); /* Üst ayırıcı çizgi */
-  font-size: 12px; /* Küçük yazı */
-  color: var(--yazi-ikincil); /* İkincil renk */
+.alt-bilgi {
+  margin-top: auto;
+  padding: 24px 0;
+  border-top: 1px solid var(--kenarlik);
+  font-size: 12px;
+  color: var(--yazi-ikincil);
 }
 
-.alt-bilgi-icerik { /* Footer içi yatay hizalama */
-  display: flex; /* Yatay dizilim */
-  justify-content: space-between; /* İki uca yaslar */
-  align-items: center; /* Dikey ortalama */
-  gap: 16px; /* Aradaki boşluk */
-  flex-wrap: wrap; /* Dar ekranda alt satıra iner */
+.alt-bilgi-icerik {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
-@media (max-width: 900px) { /* Tablet ve mobil görünüm ayarları */
-  .giris-grid, /* Giriş sütunları */
-  .iki-sutun-grid, /* Hakkında/Yetenekler sütunları */
-  .kart-grid, /* Proje ve sertifika kartları */
-  .iletisim-grid { /* İletişim sütunları */
-    grid-template-columns: 1fr; /* Tek sütuna düşürür */
-    gap: 32px; /* Aradaki boşluk */
+@media (max-width: 900px) {
+  .giris-grid,
+  .iki-sutun-grid,
+  .kart-grid,
+  .iletisim-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
   }
 
-  .giris-metin h1 { /* Mobilde ana başlık boyutu */
-    font-size: 34px; /* Daha dengeli başlık */
+  .giris-metin h1 {
+    font-size: 34px;
   }
 }
