@@ -1,62 +1,229 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mert | Kişisel Portfolyo</title>
-  <link rel="stylesheet" href="style.css">
+<!DOCTYPE html> <!-- HTML5 belge türünü tanımlar -->
+<html lang="tr"> <!-- Sayfa dilini Türkçe olarak ayarlar -->
+<head> <!-- Tarayıcı ve stil bağlantı ayarları -->
+  <meta charset="UTF-8"> <!-- Türkçe karakter desteği için UTF-8 kodlaması -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Mobil ve farklı ekran boyutlarına uyum sağlar -->
+  <title>Zekeriya Mert Çınar | Kişisel Portfolyo</title> <!-- Tarayıcı sekmesinde görünen başlık -->
+  <link rel="stylesheet" href="style.css"> <!-- Harici CSS stil dosyasını sayfaya bağlar -->
 </head>
-<body>
+<body> <!-- Sayfada görünen tüm içeriğin başlangıcı -->
 
-  <header class="ust-menu">
-    <div class="kapsayici menu-icerik">
-      <a href="#ana-sayfa" class="logo">
-        <img src="KişiselWebSitesiLogosu.png" alt="ZMC Logo" class="logo-resim">
-        
-   
+  <header class="ust-menu"> <!-- Üst navigasyon alanı -->
+    <div class="kapsayici menu-icerik"> <!-- İçeriği ortalayan ve yatay hizalayan kapsayıcı -->
+      <a href="#ana-sayfa" class="logo"> <!-- Sol üst marka logosu bağlantısı -->
+        <!-- LOGO FOTOĞRAFINI BURAYA EKLE: -->
+        <img src="KişiselWebSitesiLogosu.png" alt="ZMC Logo" class="logo-resim"> <!-- Logo görseli -->
       </a>
 
-      <nav class="menu-baglantilar">
-        <a href="#ana-sayfa" class="aktif">Ana Sayfa</a>
-        <a href="#">Hakkında</a>
-        <a href="#">Eğitim</a>
-        <a href="#">Yeteneklerim</a>
-        <a href="#">Projelerim</a>
-        <a href="#">Sertifikalarım</a>
-        <a href="#" class="menu-buton">İletişim</a>
+      <nav class="menu-baglantilar"> <!-- Sayfa içi bölümlere kaydıran menü bağlantıları -->
+        <a href="#ana-sayfa" class="aktif">Ana Sayfa</a> <!-- Ana sayfa bağlantısı -->
+        <a href="#hakkimda">Hakkında</a> <!-- Hakkında bölümüne kaydırır -->
+        <a href="#egitim">Eğitim</a> <!-- Eğitim kartına kaydırır -->
+        <a href="#yetenekler">Yeteneklerim</a> <!-- Yetenekler bölümüne kaydırır -->
+        <a href="#projeler">Projelerim</a> <!-- Projeler bölümüne kaydırır -->
+        <a href="#sertifikalar">Sertifikalarım</a> <!-- Sertifikalar bölümüne kaydırır -->
+        <a href="#iletisim" class="menu-buton">İletişim</a> <!-- İletişim bölümüne kaydırır -->
       </nav>
     </div>
   </header>
 
-  <main id="ana-sayfa" class="giris-bolumu">
-    <div class="kapsayici giris-grid">
-      <div class="giris-metin">
-        <p class="ust-etiket">MERHABA, BEN MERT</p>
-        <h1>Sade arayüzler ve çalışan projeler üretiyorum.</h1>
-        <p class="aciklama">
+  <main id="ana-sayfa" class="giris-bolumu"> <!-- Ana giriş (hero) bölümü -->
+    <div class="kapsayici giris-grid"> <!-- Sol metin ve sağ görsel kutusunu iki sütuna böler -->
+      <div class="giris-metin"> <!-- Sol tanıtım metin sütunu -->
+        <p class="ust-etiket">MERHABA, BEN ZEKERİYA MERT</p> <!-- Üst vurgu etiketi -->
+        <h1>Sade arayüzler ve çalışan projeler üretiyorum.</h1> <!-- Ana sayfa başlığı -->
+        <p class="aciklama"> <!-- Kısa özgeçmiş ve odak alanı açıklaması -->
           Bilişim Teknolojileri öğrencisi olarak masaüstü, mobil ve web projeleri
           geliştiriyor; öğrendiklerimi düzenli çalışmalara dönüştürüyorum.
         </p>
 
-        <div class="buton-grubu">
-          <a href="#" class="buton birincil-buton">Projelerimi Keşfet</a>
-          <a href="#" class="buton ikincil-buton">İletişime Geç</a>
+        <div class="buton-grubu"> <!-- Eylem butonları grubu -->
+          <a href="#projeler" class="buton birincil-buton">Projelerimi Keşfet</a> <!-- Projeler bölümüne gider -->
+          <a href="#iletisim" class="buton ikincil-buton">İletişime Geç</a> <!-- İletişim bölümüne gider -->
         </div>
       </div>
 
-      <div class="giris-gorsel-kutu">
-        <div class="gorsel-alan">
-          <img src="setup.png" alt="Çalışma Masası">
-          
+      <div class="giris-gorsel-kutu"> <!-- Sağ görsel kartı -->
+        <div class="gorsel-alan"> <!-- Çalışma masası görsel alanı -->
+          <!-- ÇALIŞMA MASASI FOTOĞRAFINI BURAYA EKLE: -->
+          <img src="setup.png" alt="Çalışma Masası"> <!-- Çalışma masası fotoğrafı -->
         </div>
 
-        <div class="gorsel-alt-not">
-          <span>Öğren. Tasarla. Geliştir.</span>
-          <small>MERT / PORTFOLYO</small>
+        <div class="gorsel-alt-not"> <!-- Görsel altı bilgi satırı -->
+          <span>Öğren. Tasarla. Geliştir.</span> <!-- Sol alt not -->
+          <small>ZMC / PORTFOLYO</small> <!-- Sağ alt etiket -->
         </div>
       </div>
     </div>
   </main>
 
-</body>
-</html>
+  <section id="hakkimda-yetenekler" class="bolum iki-sutun-bolum"> <!-- Hakkında/Eğitim ve Yeteneklerim bölümü -->
+    <div class="kapsayici iki-sutun-grid"> <!-- İki sütunlu grid düzeni -->
+
+      <div id="hakkimda"> <!-- Hakkında ve eğitim sütunu -->
+        <p class="bolum-etiket">01 / BENİ TANIYIN</p> <!-- Bölüm üst etiketi -->
+        <h2>Hakkında</h2> <!-- Bölüm başlığı -->
+        <p class="bolum-metin"> <!-- İlk tanıtım paragrafı -->
+          Merhaba, ben Zekeriya Mert Çınar. Sade, anlaşılır ve kullanımı kolay arayüzler ve uygulamalar geliştirmeyi seviyorum. Tasarım ve yazılımı bir araya getirerek fikirlerimi çalışan projelere dönüştürüyorum.
+        </p>
+        <p class="bolum-metin"> <!-- İkinci tanıtım paragrafı -->
+          Bilişim Teknolojileri alanında eğitim görüyor; C#, SQL Server, HTML/CSS, mobil uygulama geliştirme ve arayüz tasarımı üzerine projeler üreterek kendimi geliştiriyorum.
+        </p>
+
+        <div id="egitim" class="kart egitim-karti"> <!-- Eğitim bilgisi kartı -->
+          <h3>Eğitim</h3> <!-- Kart başlığı -->
+          <p class="okul-adi">Kıraç Borsa Mesleki ve Teknik Anadolu Lisesi</p> <!-- Okul adı -->
+          <p class="bolum-detay">Bilişim Teknolojileri Alanı • 11. Sınıf (Devam Ediyor)</p> <!-- Bölüm ve sınıf bilgisi -->
+        </div>
+      </div>
+
+      <div id="yetenekler"> <!-- Yetenekler çubukları sütunu -->
+        <p class="bolum-etiket">02 / NELER YAPIYORUM?</p> <!-- Bölüm üst etiketi -->
+        <h2>Yeteneklerim</h2> <!-- Bölüm başlığı -->
+        <p class="bolum-metin">Üzerine çalıştığım araçlar ve teknolojiler.</p> <!-- Kısa açıklama -->
+
+        <div class="yetenek-liste"> <!-- Yetenek çubukları listesi -->
+          <div class="yetenek-ogesi"> <!-- C# yetenek satırı -->
+            <div class="yetenek-baslik"> <!-- Ad ve oran satırı -->
+              <span>C# Windows Forms &amp; SQL Server</span> <!-- Teknoloji adı -->
+              <span>%85</span> <!-- Oran -->
+            </div>
+            <div class="cubuk-arka"> <!-- Çubuk arka planı -->
+              <div class="cubuk-doluluk" style="width: 85%;"></div> <!-- %85 doluluk çubuğu -->
+            </div>
+          </div>
+
+          <div class="yetenek-ogesi"> <!-- HTML yetenek satırı -->
+            <div class="yetenek-baslik"> <!-- Ad ve oran satırı -->
+              <span>HTML &amp; Web Geliştirme</span> <!-- Teknoloji adı -->
+              <span>%75</span> <!-- Oran -->
+            </div>
+            <div class="cubuk-arka"> <!-- Çubuk arka planı -->
+              <div class="cubuk-doluluk" style="width: 75%;"></div> <!-- %75 doluluk çubuğu -->
+            </div>
+          </div>
+
+          <div class="yetenek-ogesi"> <!-- CSS ve Figma yetenek satırı -->
+            <div class="yetenek-baslik"> <!-- Ad ve oran satırı -->
+              <span>CSS &amp; Figma Arayüz Tasarımı</span> <!-- Teknoloji adı -->
+              <span>%65</span> <!-- Oran -->
+            </div>
+            <div class="cubuk-arka"> <!-- Çubuk arka planı -->
+              <div class="cubuk-doluluk" style="width: 65%;"></div> <!-- %65 doluluk çubuğu -->
+            </div>
+          </div>
+
+          <div class="yetenek-ogesi"> <!-- Robotik ve Kodlama yetenek satırı -->
+            <div class="yetenek-baslik"> <!-- Ad ve oran satırı -->
+              <span>Robotik ve Kodlama</span> <!-- Teknoloji adı -->
+              <span>%100</span> <!-- Oran -->
+            </div>
+            <div class="cubuk-arka"> <!-- Çubuk arka planı -->
+              <div class="cubuk-doluluk" style="width: 100%;"></div> <!-- %100 doluluk çubuğu -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="projeler" class="bolum"> <!-- Projelerim bölümü -->
+    <div class="kapsayici"> <!-- Sayfa genişliği kapsayıcısı -->
+      <p class="bolum-etiket">03 / ÇALIŞMALARIM</p> <!-- Bölüm üst etiketi -->
+      <h2>Projelerim</h2> <!-- Bölüm başlığı -->
+      <p class="bolum-metin">Geliştirdiğim masaüstü, otomasyon ve web çalışmaları.</p> <!-- Kısa açıklama -->
+
+      <div class="kart-grid"> <!-- Proje kartlarını 3 sütunda dizen yapı -->
+        <article class="kart"> <!-- Proje 1 kartı -->
+          <span class="etiket-rozet">C# • SQL Server</span> <!-- Kullanılan teknolojiler -->
+          <h3>HOTELPRO2</h3> <!-- Proje adı -->
+          <p class="bolum-metin">Oda yönetimi, gezinme formları ve özet raporlama ekranlarına sahip otel yönetim masaüstü uygulaması.</p> <!-- Proje açıklaması -->
+        </article>
+
+        <article class="kart"> <!-- Proje 2 kartı -->
+          <span class="etiket-rozet">C# • SQL Server</span> <!-- Kullanılan teknolojiler -->
+          <h3>RestoranOtomasyonu</h3> <!-- Proje adı -->
+          <p class="bolum-metin">Giriş doğrulama, masa takibi, menü kategorileri, sipariş girişi ve hesaplama özellikleri sunan restoran otomasyonu.</p> <!-- Proje açıklaması -->
+        </article>
+
+        <article class="kart"> <!-- Proje 3 kartı -->
+          <span class="etiket-rozet">Figma • HTML • CSS</span> <!-- Kullanılan teknolojiler -->
+          <h3>ZMC Kişisel Portfolyo</h3> <!-- Proje adı -->
+          <p class="bolum-metin">Figma tasarımından yola çıkılarak HTML ve CSS ile kodlanan, GitHub Pages üzerinden yayınlanan tek sayfa portfolyo sitesi.</p> <!-- Proje açıklaması -->
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="sertifikalar" class="bolum"> <!-- Sertifikalarım bölümü -->
+    <div class="kapsayici"> <!-- Sayfa genişliği kapsayıcısı -->
+      <p class="bolum-etiket">04 / BELGELERİM</p> <!-- Bölüm üst etiketi -->
+      <h2>Sertifikalarım</h2> <!-- Bölüm başlığı -->
+      <p class="bolum-metin">Eğitim ve uygulama süreçlerimde edindiğim sertifika ve yetkinlik alanları.</p> <!-- Kısa açıklama -->
+
+      <div class="kart-grid"> <!-- Sertifika kartlarını dizen yapı -->
+        <article class="kart"> <!-- Sertifika 1 kartı -->
+          <span class="etiket-rozet">Bilişim Teknolojileri</span> <!-- Kategori etiketi -->
+          <h3>Masaüstü ve Veritabanı Uygulamaları</h3> <!-- Sertifika/konu başlığı -->
+          <p class="bolum-metin">C# Windows Forms ve Microsoft SQL Server tabanlı form ve veri yönetimi uygulamaları.</p> <!-- Açıklama -->
+        </article>
+
+        <article class="kart"> <!-- Sertifika 2 kartı -->
+          <span class="etiket-rozet">Web &amp; Arayüz</span> <!-- Kategori etiketi -->
+          <h3>Temel Web Tasarımı ve UI Düzeni</h3> <!-- Sertifika/konu başlığı -->
+          <p class="bolum-metin">Figma arayüz planlama, HTML5 yapı kurgusu ve CSS3 ile duyarlı sayfa biçimlendirme.</p> <!-- Açıklama -->
+        </article>
+
+        <article class="kart"> <!-- Sertifika 3 kartı -->
+          <span class="etiket-rozet">Kodlama</span> <!-- Kategori etiketi -->
+          <h3>Robotik ve Kodlama</h3> <!-- Sertifika/konu başlığı -->
+          <p class="bolum-metin">Algoritmik düşünme, sensör/kontrol mantığı ve uygulamalı kodlama çalışmaları.</p> <!-- Açıklama -->
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="iletisim" class="bolum"> <!-- İletişim bölümü -->
+    <div class="kapsayici iletisim-grid"> <!-- Sol iletişim bilgisi ve sağ form düzeni -->
+      <div> <!-- Sol iletişim bilgileri sütunu -->
+        <p class="bolum-etiket">05 / BAĞLANTI KURUN</p> <!-- Bölüm üst etiketi -->
+        <h2>İletişim</h2> <!-- Bölüm başlığı -->
+        <p class="bolum-metin">Projelerim, staj/çalışma veya okul projeleri hakkında benimle iletişime geçebilirsin.</p> <!-- Açıklama -->
+
+        <div class="iletisim-liste"> <!-- Bağlantı listesi -->
+          <p><strong>İsim:</strong> Zekeriya Mert Çınar</p> <!-- İsim satırı -->
+          <p><strong>GitHub:</strong> <a href="https://github.com/ZekeriyaMert" target="_blank" rel="noopener noreferrer" class="baglanti-vurgu">github.com/ZekeriyaMert</a></p> <!-- GitHub profil bağlantısı -->
+        </div>
+      </div>
+
+      <form class="kart iletisim-formu" action="#" method="post"> <!-- İletişim formu -->
+        <div class="form-alan"> <!-- Ad soyad alanı -->
+          <label for="ad-soyad">Ad Soyad</label> <!-- Alan etiketi -->
+          <input type="text" id="ad-soyad" name="ad-soyad" placeholder="Adınızı yazın" required> <!-- Metin girişi -->
+        </div>
+
+        <div class="form-alan"> <!-- E-posta alanı -->
+          <label for="eposta">E-posta</label> <!-- Alan etiketi -->
+          <input type="email" id="eposta" name="eposta" placeholder="ornek@eposta.com" required> <!-- E-posta girişi -->
+        </div>
+
+        <div class="form-alan"> <!-- Mesaj alanı -->
+          <label for="mesaj">Mesaj</label> <!-- Alan etiketi -->
+          <textarea id="mesaj" name="mesaj" rows="4" placeholder="Mesajınızı yazın..." required></textarea> <!-- Çok satırlı mesaj kutusu -->
+        </div>
+
+        <button type="submit" class="buton birincil-buton">Mesaj Gönder</button> <!-- Gönder butonu -->
+      </form>
+    </div>
+  </section>
+
+  <footer class="alt-bilgi"> <!-- Sayfa alt bilgi (footer) alanı -->
+    <div class="kapsayici alt-bilgi-icerik"> <!-- Alt bilgi satırı kapsayıcısı -->
+      <span>© 2026 Zekeriya Mert Çınar</span> <!-- Telif/yıl bilgisi -->
+      <span>HTML • CSS • GitHub Pages</span> <!-- Kullanılan teknolojiler -->
+    </div>
+  </footer>
+
+</body> <!-- Sayfa gövdesinin sonu -->
+</html> <!-- HTML belgesinin sonu -->
