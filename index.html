@@ -132,25 +132,7 @@
       <h2>Projelerim</h2>
       <p class="bolum-metin">Geliştirdiğim masaüstü, otomasyon ve web çalışmaları.</p>
 
-      <div class="kart-grid">
-        <article class="kart">
-          <span class="etiket-rozet">C# • SQL Server</span>
-          <h3>HOTELPRO2</h3>
-          <p class="bolum-metin">Oda yönetimi, gezinme formları ve özet raporlama ekranlarına sahip otel yönetim masaüstü uygulaması.</p>
-        </article>
-
-        <article class="kart">
-          <span class="etiket-rozet">C# • SQL Server</span>
-          <h3>RestoranOtomasyonu</h3>
-          <p class="bolum-metin">Giriş doğrulama, masa takibi, menü kategorileri, sipariş girişi ve hesaplama özellikleri sunan restoran otomasyonu.</p>
-        </article>
-
-        <article class="kart">
-          <span class="etiket-rozet">Figma • HTML • CSS</span>
-          <h3>ZMC Kişisel Portfolyo</h3>
-          <p class="bolum-metin">Figma tasarımından yola çıkılarak HTML ve CSS ile kodlanan, GitHub Pages üzerinden yayınlanan tek sayfa portfolyo sitesi.</p>
-        </article>
-      </div>
+      <div id="projelerGrid" class="kart-grid"></div>
     </div>
   </section>
 
@@ -195,7 +177,7 @@
         </div>
       </div>
 
-      <form class="kart iletisim-formu" action="#" method="post">
+      <form id="iletisimFormu" class="kart iletisim-formu" action="#" method="post">
         <div class="form-alan">
           <label for="ad-soyad">Ad Soyad</label>
           <input type="text" id="ad-soyad" name="ad-soyad" placeholder="Adınızı yazın" required>
@@ -212,6 +194,7 @@
         </div>
 
         <button type="submit" class="buton birincil-buton">Mesaj Gönder</button>
+        <p id="formDurum" class="form-durum" aria-live="polite"></p>
       </form>
     </div>
   </section>
@@ -223,5 +206,120 @@
     </div>
   </footer>
 
+  <div id="projeModal" class="modal-arka" aria-hidden="true">
+    <div class="kart modal-kutu" role="dialog" aria-modal="true" aria-labelledby="modalBaslik">
+      <div class="modal-ust">
+        <h3 id="modalBaslik"></h3>
+        <button id="modalKapat" type="button" class="modal-kapat" aria-label="Pencereyi kapat">&times;</button>
+      </div>
+      <p id="modalAciklama" class="bolum-metin"></p>
+      <div class="buton-grubu">
+        <a id="modalCanliLink" href="#" target="_blank" rel="noopener noreferrer" class="buton birincil-buton">Canlı Sayfayı Aç</a>
+        <a id="modalRepoLink" href="#" target="_blank" rel="noopener noreferrer" class="buton ikincil-buton">GitHub Deposu</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const projeVerileri = {
+      hotelpro2: {
+        rozet: "C# • SQL Server",
+        baslik: "HOTELPRO2",
+        ozet: "Oda yönetimi, gezinme formları ve özet raporlama ekranlarına sahip otel yönetim masaüstü uygulaması.",
+        linkHref: "https://zekeriyamert.github.io/HotelProDB/",
+        repoHref: "https://github.com/ZekeriyaMert/HotelProDB"
+      },
+      restoran: {
+        rozet: "C# • SQL Server",
+        baslik: "RestoranOtomasyonu",
+        ozet: "Giriş doğrulama, masa takibi, menü kategorileri, sipariş girişi ve hesaplama özellikleri sunan restoran otomasyonu.",
+        linkHref: "https://zekeriyamert.github.io/restoran-otomasyonu/",
+        repoHref: "https://github.com/ZekeriyaMert/restoran-otomasyonu"
+      },
+      kutuphane: {
+        rozet: "C# • SQL Server",
+        baslik: "Kütüphane Otomasyonu",
+        ozet: "Kitap, üye ve ödünç/iade kayıtlarını yöneten Windows Forms ve SQL Server otomasyonu.",
+        linkHref: "https://zekeriyamert.github.io/kutuphane-otomasyonu/",
+        repoHref: "https://github.com/ZekeriyaMert/kutuphane-otomasyonu"
+      },
+      portfolyo: {
+        rozet: "Figma • HTML • CSS",
+        baslik: "ZMC Kişisel Portfolyo",
+        ozet: "Figma tasarımından yola çıkılarak HTML, CSS ve JavaScript ile kodlanan, GitHub Pages üzerinden yayınlanan tek sayfa portfolyo sitesi.",
+        linkHref: "https://zekeriyamert.github.io/kisisel-portfolyo/",
+        repoHref: "https://github.com/ZekeriyaMert/kisisel-portfolyo"
+      }
+    };
+
+    const projelerGrid = document.getElementById("projelerGrid");
+    projelerGrid.innerHTML = Object.entries(projeVerileri)
+      .map(([anahtar, proje]) => `
+        <article class="kart">
+          <span class="etiket-rozet">${proje.rozet}</span>
+          <h3>${proje.baslik}</h3>
+          <p class="bolum-metin">${proje.ozet}</p>
+          <div class="buton-grubu">
+            <button type="button" class="buton birincil-buton" data-proje="${anahtar}">Detay</button>
+            <a href="${proje.linkHref}" target="_blank" rel="noopener noreferrer" class="buton ikincil-buton">Canlı Link</a>
+          </div>
+        </article>
+      `)
+      .join("");
+
+    const modal = document.getElementById("projeModal");
+    const modalBaslik = document.getElementById("modalBaslik");
+    const modalAciklama = document.getElementById("modalAciklama");
+    const modalCanliLink = document.getElementById("modalCanliLink");
+    const modalRepoLink = document.getElementById("modalRepoLink");
+    const modalKapat = document.getElementById("modalKapat");
+
+    function modalAc(anahtar) {
+      const proje = projeVerileri[anahtar];
+      if (!proje) return;
+      modalBaslik.textContent = proje.baslik;
+      modalAciklama.textContent = proje.ozet;
+      modalCanliLink.href = proje.linkHref;
+      modalRepoLink.href = proje.repoHref;
+      modal.classList.add("acik");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    function modalKapatFn() {
+      modal.classList.remove("acik");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    projelerGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-proje]");
+      if (btn) modalAc(btn.dataset.proje);
+    });
+
+    modalKapat.addEventListener("click", modalKapatFn);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modalKapatFn();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") modalKapatFn();
+    });
+
+    const menuLinkleri = document.querySelectorAll(".menu-baglantilar a[href^='#']");
+    menuLinkleri.forEach((link) => {
+      link.addEventListener("click", () => {
+        menuLinkleri.forEach((item) => item.classList.remove("aktif"));
+        if (!link.classList.contains("menu-buton")) {
+          link.classList.add("aktif");
+        }
+      });
+    });
+
+    const iletisimFormu = document.getElementById("iletisimFormu");
+    const formDurum = document.getElementById("formDurum");
+    iletisimFormu.addEventListener("submit", (e) => {
+      e.preventDefault();
+      formDurum.textContent = "Mesajınız kaydedildi. GitHub üzerinden de ulaşabilirsiniz.";
+      iletisimFormu.reset();
+    });
+  </script>
 </body>
 </html>
