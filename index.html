@@ -188,7 +188,7 @@
 
         <div class="form-alan">
           <label for="ad-soyad">Ad Soyad</label>
-          <input type="text" id="ad-soyad" name="ad-soyad" placeholder="Adınızı yazın" required>
+          <input type="text" id="ad-soyad" name="name" placeholder="Adınızı yazın" required>
         </div>
 
         <div class="form-alan">
@@ -198,7 +198,7 @@
 
         <div class="form-alan">
           <label for="mesaj">Mesaj</label>
-          <textarea id="mesaj" name="mesaj" rows="4" placeholder="Mesajınızı yazın..." required></textarea>
+          <textarea id="mesaj" name="message" rows="4" placeholder="Mesajınızı yazın..." required></textarea>
         </div>
 
         <button id="gonderBtn" type="submit" class="buton birincil-buton">Mesaj Gönder</button>
@@ -330,11 +330,17 @@
       gonderBtn.disabled = true;
       formDurum.textContent = "Gönderiliyor...";
 
+      const formData = new FormData(iletisimFormu);
+      const payload = Object.fromEntries(formData.entries());
+
       try {
         const response = await fetch(iletisimFormu.action, {
           method: "POST",
-          body: new FormData(iletisimFormu),
-          headers: { Accept: "application/json" }
+          headers: {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
         });
 
         const data = await response.json().catch(() => ({}));
@@ -343,7 +349,7 @@
           formDurum.textContent = "Mesajınız gönderildi, teşekkürler.";
           iletisimFormu.reset();
         } else {
-          formDurum.textContent = data.message || data.error || "Gönderim sırasında bir sorun oluştu.";
+          formDurum.textContent = data.message || data.error || "Formcarry yanıt vermedi (kod: " + response.status + ").";
         }
       } catch {
         formDurum.textContent = "Bağlantı hatası oluştu. Lütfen tekrar dene.";
