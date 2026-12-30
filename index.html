@@ -180,7 +180,7 @@
       <form
         id="iletisimFormu"
         class="kart iletisim-formu"
-        action="https://formspree.io/f/SENIN_KODUN"
+        action="https://formcarry.com/s/ssUtgbSaWzd"
         method="POST"
       >
         <input type="hidden" name="_subject" value="ZMC Portfolyo - Yeni İletişim Mesajı">
@@ -327,12 +327,6 @@
 
     iletisimFormu.addEventListener("submit", async (e) => {
       e.preventDefault();
-
-      if (iletisimFormu.action.includes("SENIN_KODUN")) {
-        formDurum.textContent = "Önce Formspree form kodunu (SENIN_KODUN) eklemelisin.";
-        return;
-      }
-
       gonderBtn.disabled = true;
       formDurum.textContent = "Gönderiliyor...";
 
@@ -349,7 +343,7 @@
           formDurum.textContent = "Mesajınız gönderildi, teşekkürler.";
           iletisimFormu.reset();
         } else {
-          formDurum.textContent = data.error || "Gönderim sırasında bir sorun oluştu.";
+          formDurum.textContent = data.message || data.error || "Gönderim sırasında bir sorun oluştu.";
         }
       } catch {
         formDurum.textContent = "Bağlantı hatası oluştu. Lütfen tekrar dene.";
